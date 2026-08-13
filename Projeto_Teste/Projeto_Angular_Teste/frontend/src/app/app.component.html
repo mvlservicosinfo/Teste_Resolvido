@@ -1,0 +1,36 @@
+<main>
+  <h1>Encurtador de URLs</h1>
+
+  <label for="url">URL original</label>
+  <input
+    id="url"
+    [(ngModel)]="originalUrl"
+    placeholder="https://www.example.com"
+    type="url"
+    (keyup.enter)="shorten()"
+    [disabled]="loading">
+
+  <button (click)="shorten()" [disabled]="loading">
+    {{ loading ? 'Encurtando...' : 'Encurtar' }}
+  </button>
+
+  <div class="result" *ngIf="result">
+    <p><strong>URL encurtada:</strong></p>
+    <a [href]="result.shortUrl" target="_blank">{{ result.shortUrl }}</a>
+    <button class="copy-btn" (click)="copyToClipboard(result.shortUrl)">
+      {{ copied ? 'Copiado!' : 'Copiar' }}
+    </button>
+  </div>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section class="history" *ngIf="history.length > 1">
+    <h2>Histórico desta sessão</h2>
+    <ul>
+      <li *ngFor="let item of history">
+        <a [href]="item.shortUrl" target="_blank">{{ item.shortUrl }}</a>
+        <span class="original">{{ item.originalUrl }}</span>
+      </li>
+    </ul>
+  </section>
+</main>
